@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Today</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .search-container {
+            margin-top: 1rem;
+        }
+
+        #searchInput {
+            width: 80%;
+            max-width: 400px;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #schedule {
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: #fff;
+            border-collapse: collapse;
+        }
+
+        .talk {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .talk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .talk-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .talk-time {
+            font-style: italic;
+            color: #666;
+        }
+
+        .talk-speakers {
+            margin-bottom: 0.5rem;
+        }
+
+        .talk-category {
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks Today</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search by category...">
+        </div>
+    </header>
+
+    <main id="schedule">
+        <!-- Schedule will be dynamically generated here -->
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scheduleContainer = document.getElementById('schedule');
+            const searchInput = document.getElementById('searchInput');
+            const talks = [
+                {
+                    title: 'Introduction to Node.js',
+                    speakers: ['John Doe'],
+                    category: ['Node.js', 'JavaScript'],
+                    duration: 60,
+                    description: 'A beginner-friendly introduction to Node.js.'
+                },
+                {
+                    title: 'Building Web APIs with Express',
+                    speakers: ['Jane Smith'],
+                    category: ['Node.js', 'Express', 'API'],
+                    duration: 60,
+                    description: 'Learn how to build powerful web APIs with Express.'
+                },
+                {
+                    title: 'Frontend Development with React',
+                    speakers: ['Peter Jones'],
+                    category: ['React', 'JavaScript', 'Frontend'],
+                    duration: 60,
+                    description: 'An overview of modern frontend development with React.'
+                },
+                {
+                    title: 'State Management in React with Redux',
+                    speakers: ['Mary Johnson', 'David Williams'],
+                    category: ['React', 'Redux', 'State Management'],
+                    duration: 60,
+                    description: 'Deep dive into state management in React applications using Redux.'
+                },
+                {
+                    title: 'Introduction to Docker and Containers',
+                    speakers: ['Chris Brown'],
+                    category: ['Docker', 'Containers', 'DevOps'],
+                    duration: 60,
+                    description: 'Learn the basics of Docker and how to use containers in your development workflow.'
+                },
+                {
+                    title: 'Deploying Node.js Applications',
+                    speakers: ['Sarah Green'],
+                    category: ['Node.js', 'Deployment', 'DevOps'],
+                    duration: 60,
+                    description: 'A practical guide to deploying Node.js applications to the cloud.'
+                }
+            ];
+
+            const renderSchedule = (talksToRender) => {
+                scheduleContainer.innerHTML = '';
+                let startTime = new Date('2024-01-01T10:00:00');
+
+                talksToRender.forEach((talk, index) => {
+                    const talkElement = document.createElement('div');
+                    talkElement.classList.add('talk');
+
+                    const endTime = new Date(startTime.getTime() + talk.duration * 60000);
+
+                    talkElement.innerHTML = `
+                        <div class="talk-header">
+                            <div class="talk-title">${talk.title}</div>
+                            <div class="talk-time">${formatTime(startTime)} - ${formatTime(endTime)}</div>
+                        </div>
+                        <div class="talk-speakers">By: ${talk.speakers.join(', ')}</div>
+                        <div class="talk-description">${talk.description}</div>
+                        <div class="talk-category">Category: ${talk.category.join(', ')}</div>
+                    `;
+                    scheduleContainer.appendChild(talkElement);
+
+                    startTime = new Date(endTime.getTime() + 10 * 60000);
+
+                    if (index === 2) {
+                        const lunchBreakElement = document.createElement('div');
+                        lunchBreakElement.classList.add('talk');
+                        const lunchEndTime = new Date(startTime.getTime() + 60 * 60000);
+                        lunchBreakElement.innerHTML = `
+                        <div class="talk-header">
+                            <div class="talk-title">Lunch Break</div>
+                            <div class="talk-time">${formatTime(startTime)} - ${formatTime(lunchEndTime)}</div>
+                        </div>
+                        `;
+                        scheduleContainer.appendChild(lunchBreakElement);
+                        startTime = lunchEndTime;
+                    }
+                });
+            };
+
+            const formatTime = (date) => {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            };
+
+            const filterTalks = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const filteredTalks = talks.filter(talk => {
+                    return talk.category.some(category => category.toLowerCase().includes(searchTerm));
+                });
+                renderSchedule(filteredTalks);
+            };
+
+            searchInput.addEventListener('input', filterTalks);
+
+            renderSchedule(talks);
+        });
+    </script>
+</body>
+</html>

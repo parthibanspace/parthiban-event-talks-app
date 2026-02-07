@@ -1,0 +1,65 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+}
+
+.search-container {
+    margin-top: 1rem;
+}
+
+#searchInput {
+    width: 80%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#schedule {
+    width: 90%;
+    max-width: 800px;
+    margin: 2rem auto;
+    background-color: #fff;
+    border-collapse: collapse;
+}
+
+.talk {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.talk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.talk-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.talk-time {
+    font-style: italic;
+    color: #666;
+}
+
+.talk-speakers {
+    margin-bottom: 0.5rem;
+}
+
+.talk-category {
+    font-size: 0.9rem;
+    color: #888;
+}
